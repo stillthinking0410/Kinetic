@@ -25,12 +25,7 @@
     },
     "severity": {
       "type": "string",
-      "enum": [
-        "LOW",
-        "MEDIUM",
-        "HIGH",
-        "CRITICAL"
-      ]
+      "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"]
     },
     "anomalyType": {
       "type": "string"

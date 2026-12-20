@@ -4,8 +4,8 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class HealthService {
-    
-    public String getStatus() {
-        return "API Gateway Running";
-    }
+
+  public String getStatus() {
+    return "API Gateway Running";
+  }
 }

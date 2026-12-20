@@ -1,0 +1,31 @@
+cmake_minimum_required(VERSION 3.20)
+project(kinetic_detection_service LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+if(MSVC)
+    add_compile_options(/W4 /WX)
+else()
+    add_compile_options(-Wall -Wextra -Wpedantic -Werror)
+endif()
+
+add_library(anomaly_detector src/anomaly_detector.cpp)
+target_include_directories(anomaly_detector PUBLIC include)
+
+include(CTest)
+if(BUILD_TESTING)
+    add_executable(anomaly_detector_test tests/anomaly_detector_test.cpp)
+    target_link_libraries(anomaly_detector_test PRIVATE anomaly_detector)
+    add_test(NAME anomaly_detector_test COMMAND anomaly_detector_test)
+endif()
+
+option(KINETIC_BUILD_KAFKA_WORKER "Build the Kafka detection worker" ON)
+if(KINETIC_BUILD_KAFKA_WORKER)
+    find_package(PkgConfig REQUIRED)
+    pkg_check_modules(RDKAFKA REQUIRED IMPORTED_TARGET rdkafka)
+    find_package(nlohmann_json 3.11 CONFIG REQUIRED)
+    add_executable(detection-service src/main.cpp)
+    target_link_libraries(detection-service PRIVATE anomaly_detector PkgConfig::RDKAFKA nlohmann_json::nlohmann_json)
+endif()

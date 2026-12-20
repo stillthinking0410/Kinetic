@@ -1,244 +1,41 @@
 # Kinetic AI
 
-Kinetic AI is a real-time event analytics platform designed to process streaming events, detect anomalies, and generate AI-powered operational insights.
+Kinetic AI processes sensor events, stores them in PostgreSQL, detects unusually slow event processing, and displays latency alerts in a live dashboard.
 
-The project follows a microservice architecture and serves as a hands-on learning platform for distributed systems, event-driven architecture, Kafka, Spring Boot, C++, Python, observability, and DevOps.
-
----
-
-## Architecture Overview
+## Current functionality
 
 ```text
-React UI
-    │
-    ▼
-API Gateway (Spring Boot)
-    │
-    ├─────────────────────────────┐
-    │                             │
-    ▼                             ▼
-
-Event Service             AI Insights Service
-(Spring Boot)             (Python FastAPI)
-
-    │
-    ▼
-
-Kafka (events)
-
-    │
-    ▼
-
-Detection Service
-(C++)
-
-    │
-    ▼
-
-Kafka (detections)
-
-    │
-    ▼
-
-AI Insights Service
-
-    │
-    ▼
-
-Kafka (insights)
-
-    │
-    ▼
-
-API Gateway
-
-    │
-    ▼
-
-React UI
+POST /events → Kafka → event processing and PostgreSQL storage
+                         → processing-time detection
+                         → live alert in the dashboard
 ```
 
----
+- Accepts sensor events containing a sensor ID, numeric value, and optional type.
+- Validates and queues events for asynchronous processing.
+- Stores processed events and provides a recent-event query.
+- Optionally simulates processing delays.
+- Detects latency anomalies using a configurable rolling window and threshold.
+- Streams alerts to the dashboard with processing time, severity, and timestamp.
 
-## Technology Stack
+The latency measurement is for Kinetic AI's own event processing.
 
-### Frontend
+## API
 
-- React
-- TypeScript
-- Vite
+The event service listens on port `3000` by default.
 
-### Backend Services
+| Method | Path               | Description            |
+| ------ | ------------------ | ---------------------- |
+| `GET`  | `/`                | Backend identification |
+| `GET`  | `/health`          | Event service health   |
+| `POST` | `/events`          | Submit a sensor event  |
+| `GET`  | `/events?limit=10` | Retrieve recent events |
 
-- Spring Boot
-- Java 21
+Example request:
 
-### Detection Service
-
-- C++20
-- CMake
-
-### AI Insights Service
-
-- Python
-- FastAPI
-
-### Messaging
-
-- Apache Kafka
-
-### Databases (Future)
-
-- PostgreSQL
-- Redis
-
-### Infrastructure
-
-- Docker
-- Docker Compose
-
-### Observability (Future)
-
-- OpenTelemetry
-- Prometheus
-- Grafana
-- Jaeger
-
----
-
-## Project Structure
-
-```text
-Kinetic-AI/
-│
-├── frontend/
-│
-├── services/
-│   ├── api-gateway/
-│   ├── event-service/
-│   ├── detection-service/
-│   └── ai-insights-service/
-│
-├── contracts/
-│   ├── event.schema.json
-│   ├── detection.schema.json
-│   ├── insight.schema.json
-│   ├── event-dlq.schema.json
-│   ├── detection-dlq.schema.json
-│   └── insight-dlq.schema.json
-│
-├── infrastructure/
-│   ├── docker/
-│   └── kafka/
-│
-├── docs/
-│
-└── README.md
+```json
+{ "sensorId": "sensor-1", "value": 42, "type": "temperature" }
 ```
 
----
+The gateway health endpoint is `GET /health`; live alerts are sent to the dashboard over WebSocket at `/alerts`.
 
-## Kafka Topics
-
-### Primary Topics
-
-```text
-events
-detections
-insights
-```
-
----
-
-## Consumer Groups
-
-```text
-detection-group
-insights-group
-```
-
----
-
-## Event Flow
-
-```text
-Event Service
-      │
-      ▼
-events
-      │
-      ▼
-Detection Service
-      │
-      ▼
-detections
-      │
-      ▼
-AI Insights Service
-      │
-      ▼
-insights
-      │
-      ▼
-API Gateway
-      │
-      ▼
-React UI
-```
-
----
-
-## Learning Objectives
-
-This project is intended to provide practical experience with:
-
-### Distributed Systems
-
-- Microservices
-- Event-Driven Architecture
-- Service Communication Patterns
-- Fault Tolerance
-
-### Kafka
-
-- Producers
-- Consumers
-- Consumer Groups
-- Partitions
-- Rebalancing
-- Replication
-- Dead Letter Queues
-- Delivery Guarantees
-
-### Backend Development
-
-- Spring Boot
-- REST APIs
-- Kafka Integration
-- Contract-First Design
-
-### Systems Programming
-
-- Modern C++20
-- CMake
-- High-Performance Event Processing
-
-### AI & Analytics
-
-- FastAPI
-- Event Analytics
-- AI Insights Generation
-
-### DevOps
-
-- Docker
-- Docker Compose
-- Monitoring
-- Logging
-- Distributed Tracing
-
----
-
-## License
-
-MIT License
+_This project is undergoing migration._

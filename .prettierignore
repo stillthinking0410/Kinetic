@@ -1,0 +1,5 @@
+.git
+**/node_modules
+frontend/dist
+backend/services/**/target
+backend/services/detection-service/build

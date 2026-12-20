@@ -1,4 +1,4 @@
-package com.kineticai.events;
+package com.kinetic.events;
 
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;

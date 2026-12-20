@@ -1,4 +1,4 @@
-package com.kineticai.api_gateway.websocket;
+package com.kinetic.api_gateway.websocket;
 
 import java.io.IOException;
 import java.util.Set;

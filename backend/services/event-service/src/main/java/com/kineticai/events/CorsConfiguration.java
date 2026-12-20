@@ -1,4 +1,4 @@
-package com.kineticai.events;
+package com.kinetic.events;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;

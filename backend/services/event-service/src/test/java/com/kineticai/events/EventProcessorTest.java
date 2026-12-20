@@ -1,4 +1,4 @@
-package com.kineticai.events;
+package com.kinetic.events;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.anyString;

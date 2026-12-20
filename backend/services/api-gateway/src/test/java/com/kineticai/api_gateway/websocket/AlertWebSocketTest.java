@@ -1,4 +1,4 @@
-package com.kineticai.api_gateway.websocket;
+package com.kinetic.api_gateway.websocket;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;

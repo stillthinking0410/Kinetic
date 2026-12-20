@@ -1,4 +1,4 @@
-package com.kineticai.events;
+package com.kinetic.events;
 
 import java.util.List;
 import org.springframework.jdbc.core.JdbcTemplate;

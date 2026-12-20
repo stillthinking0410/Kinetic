@@ -1,4 +1,4 @@
-package com.kineticai.events;
+package com.kinetic.events;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;

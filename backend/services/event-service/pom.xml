@@ -8,7 +8,7 @@
         <version>4.1.0</version>
         <relativePath/>
     </parent>
-    <groupId>com.kineticai</groupId>
+    <groupId>com.kinetic</groupId>
     <artifactId>event-service</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <properties>

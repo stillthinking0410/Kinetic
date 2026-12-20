@@ -1,6 +1,6 @@
-# Kinetic AI
+# Kinetic
 
-Kinetic AI processes sensor events, stores them in PostgreSQL, detects unusually slow event processing, and displays latency alerts in a live dashboard.
+Kinetic processes sensor events, stores them in PostgreSQL, detects unusually slow event processing, and displays latency alerts in a live dashboard.
 
 ## Current functionality
 
@@ -17,7 +17,7 @@ POST /events → Kafka → event processing and PostgreSQL storage
 - Detects latency anomalies using a configurable rolling window and threshold.
 - Streams alerts to the dashboard with processing time, severity, and timestamp.
 
-The latency measurement is for Kinetic AI's own event processing.
+The latency measurement is for Kinetic's own event processing.
 
 ## API
 

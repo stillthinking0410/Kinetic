@@ -1,4 +1,4 @@
-package com.kineticai.api_gateway.service;
+package com.kinetic.api_gateway.service;
 
 import org.springframework.stereotype.Service;
 

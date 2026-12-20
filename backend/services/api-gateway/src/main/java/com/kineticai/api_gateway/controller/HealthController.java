@@ -1,6 +1,6 @@
-package com.kineticai.api_gateway.controller;
+package com.kinetic.api_gateway.controller;
 
-import com.kineticai.api_gateway.service.HealthService;
+import com.kinetic.api_gateway.service.HealthService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
